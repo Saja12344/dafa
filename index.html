@@ -586,10 +586,10 @@ renderCart();
 }
 // drawings (positions in % of their section; "photo" = the hero photo frame)
 {
-const DEFAULT=[{"id":"a","src":"star-cat","in":"shop","x":57.4,"y":96.3,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"shop","x":3.1,"y":16.6,"w":96,"r":28},{"id":"d","src":"wand","in":"care","x":52.5,"y":11.6,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
+const DEFAULT=[{"id":"a","src":"star-cat","in":"shop","x":57.7,"y":96.1,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"shop","x":3.1,"y":14,"w":96,"r":28},{"id":"d","src":"wand","in":"care","x":52.5,"y":11.6,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
 const EDIT=location.hash==="#edit";
 let L=JSON.parse(JSON.stringify(DEFAULT));
-if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers")||"null");if(Array.isArray(v))L=v}catch(e){}}
+if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v2")||"null");if(Array.isArray(v))L=v}catch(e){}}
 const host=k=>k==="photo"?document.querySelector(".photo"):document.getElementById(k);
 const els=new Map();
 function place(o){
@@ -606,7 +606,7 @@ if(EDIT){
   document.body.classList.add("edit");
   let sel=null;
   const $=id=>document.getElementById(id);
-  const keep=()=>{try{localStorage.setItem("dafa-stickers",JSON.stringify(L))}catch(e){}};
+  const keep=()=>{try{localStorage.setItem("dafa-stickers-v2",JSON.stringify(L))}catch(e){}};
   function select(o){sel=o;els.forEach(e=>e.classList.toggle("sel",o&&e.dataset.id===o.id));if(o){$("eW").value=o.w;$("eR").value=o.r}}
   function sectionAt(y){for(const id of ["top","shop","how","care","contact"]){const r=document.getElementById(id).getBoundingClientRect();if(y>=r.top&&y<=r.bottom)return id}return "shop"}
   document.addEventListener("pointerdown",e=>{

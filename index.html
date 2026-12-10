@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دفء | بطانيات وأصواف</title>
+<meta name="claude:search" content="متجر دفء لبطانيات وأصواف الشتاء المصنوعة يدوياً. يختار الزائر المنتجات ويحدد المقاس وأكثر من لون والإضافات، أو يطلب قطعة مخصصة بمقاسه مع صورة مرجعية، ويضيفها للسلة، ثم يرسل الطلب كاملاً عبر واتساب. يعرض أيضاً طريقة الطلب وتعليمات الغسيل والتواصل، بتصميم كحلي وكريمي مع رسومات قطط ونجوم وكرة صوف.">
+<meta name="description" content="دفء — بطانيات وأصواف مختارة لليالي الشتاء. اختر منتجك وتفضيلاتك واطلب عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, soft, playful — a small handmade shop talking to its customers
+   IDEA: a little wool shop counter: pick a piece, tell us how you like it, send it on WhatsApp
+   PICTURE: the slide-9 photo card in the hero, with the shop's hand-drawn cats, stars and wand scattered as stickers
+   COLOUR and TYPE: navy #292F47 field, cream #F0EBE7, sky #C5D5E4, wool beige #BCA28D; Baloo Bhaijaan 2 + Tajawal
+   LAYOUT: navy hero, product cards on sky, customise sheet + cart drawer, steps, care on cream, contact */
+:root{--navy:#292F47;--deep:#12233B;--sky:#C5D5E4;--wool:#BCA28D;--sand:#8B816E;--cream:#F0EBE7;--ink:#1d2236;--wa:#25D366;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--navy);color:var(--cream);font:17px/1.7 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3{font-family:"Baloo Bhaijaan 2",Tajawal,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.4vw,44px)}
+h3{font-size:22px}
+a{color:inherit}
+img{display:block;max-width:100%}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1180px;margin-inline:auto;position:relative}
+.band{padding:clamp(48px,6vw,90px) max(5vw,16px);position:relative}
+.sub{color:var(--wool);margin:.4em 0 0;font-size:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:0}
+.btn svg{width:22px;height:22px;flex:none}
+.wa{background:var(--wa);color:#0b2a17}
+.navy{background:var(--navy);color:var(--cream)}
+.ghost{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px rgba(240,235,231,.4)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--wool);outline-offset:3px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(41,47,71,.94);backdrop-filter:blur(8px);border-bottom:1px solid rgba(240,235,231,.08)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:10px max(5vw,16px)}
+nav .brand{display:block;line-height:0}
+nav .brand img{height:40px;width:auto}
+.st{position:absolute;pointer-events:none;z-index:1;height:auto;user-select:none;-webkit-user-drag:none}
+body.edit .st{pointer-events:auto;cursor:grab;outline:2px dashed rgba(188,162,141,.8);outline-offset:4px;touch-action:none}
+body.edit .st.sel{outline:3px solid #25D366}
+body.edit .st.off{opacity:.25}
+body:not(.edit) .st.off{display:none}
+.etb{position:fixed;z-index:60;bottom:0;left:0;right:0;background:#fff;color:var(--ink);box-shadow:0 -10px 30px rgba(0,0,0,.25);padding:12px max(3vw,12px);display:none;gap:10px 18px;align-items:center;flex-wrap:wrap;font-size:15px}
+body.edit .etb{display:flex}
+body.edit .fab{display:none!important}
+.etb b{color:var(--navy)}
+.etb label{display:flex;align-items:center;gap:8px}
+.etb input[type=range]{width:130px;accent-color:var(--navy)}
+.etb select{min-height:40px;border-radius:10px;border:1.5px solid #d9d2cb;font:inherit;padding:4px 8px}
+.etb button{min-height:40px;padding:6px 14px;border-radius:10px;border:0;background:var(--cream);color:var(--navy);font-weight:700}
+.etb .go{background:var(--navy);color:var(--cream)}
+.etb textarea{flex-basis:100%;min-height:70px;font:13px/1.4 monospace;direction:ltr}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-inline-start:auto;font-size:16px}
+nav .links a{text-decoration:none;opacity:.85;padding:6px 0}
+nav .links a:hover{opacity:1;color:var(--wool)}
+.cartbtn{position:relative;min-height:44px;padding:6px 18px;background:var(--wool);color:var(--navy);font-size:16px}
+.badge{display:grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:12px;background:var(--navy);color:var(--cream);font-size:14px}
+
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+.hero .logo{width:min(380px,88%);margin-inline-start:-14px}
+.hero h1{font-size:clamp(38px,5.6vw,60px);margin-top:10px}
+.hero p{font-size:19px;max-width:30em;opacity:.9}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.photo{position:relative;justify-self:center;width:min(360px,100%)}
+.photo>img:not(.st){width:100%;filter:drop-shadow(0 24px 34px rgba(0,0,0,.5));transform:rotate(-2deg)}
+
+/* products */
+.shop{background:var(--sky);color:var(--ink)}
+.shop h2{color:var(--navy)}
+.shop .sub{color:var(--sand)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.card{background:#fff;border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;gap:14px;min-height:210px;box-shadow:0 10px 26px -18px rgba(18,35,59,.5)}
+.card dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:15px;color:#4a4f63}
+.card dt{color:var(--sand)}
+.card dd{margin:0}
+.sizes{display:grid;gap:4px}
+.sizes div{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;font-size:15px;background:var(--cream);border-radius:10px;padding:4px 10px}
+.sizes b{font-family:"Baloo Bhaijaan 2";color:var(--navy)}
+.sizes span:last-child{font-weight:700;white-space:nowrap}
+bdi{white-space:nowrap}
+.card .foot{margin-top:auto;display:grid;gap:14px}
+.price{font-family:"Baloo Bhaijaan 2";font-size:30px;font-weight:800;color:var(--navy);white-space:nowrap}
+.price small{font-size:15px;font-weight:600;margin-inline-start:4px}
+.add{width:100%;min-height:48px;font-size:16px}
+
+/* sheet + drawer */
+.scrim{position:fixed;inset:0;background:rgba(18,35,59,.55);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet,.drawer{position:fixed;z-index:50;background:var(--cream);color:var(--ink);display:flex;flex-direction:column;visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+.sheet{left:50%;bottom:0;width:min(560px,100%);max-height:92vh;border-radius:26px 26px 0 0;transform:translate(-50%,100%)}
+.sheet.on{transform:translate(-50%,0);visibility:visible;transition:transform .25s ease}
+.drawer{top:0;bottom:0;left:0;width:min(440px,100%);transform:translateX(-100%)}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s ease}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px;border-bottom:1px solid #e0d8d0}
+.hd h3{color:var(--navy)}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--navy);font-size:24px;line-height:1}
+.bd{padding:18px 22px;overflow-y:auto;flex:1}
+.ft{padding:16px 22px;border-top:1px solid #e0d8d0;display:grid;gap:10px;background:#fff}
+.f{display:block;font-weight:700;margin:0 0 8px;color:var(--navy)}
+.field{margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:6px 14px;border-radius:12px;border:1.5px solid #d9d2cb;background:#fff;color:var(--ink);font-size:15px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:var(--cream)}
+.chip small{opacity:.7;margin-inline-start:4px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-inline-end:6px;border:1px solid rgba(0,0,0,.15)}
+input[type=text],textarea{width:100%;min-height:48px;font:inherit;font-size:16px;padding:10px 14px;border-radius:12px;border:1.5px solid #d9d2cb;background:#fff;color:var(--ink)}
+textarea{min-height:76px;resize:vertical}
+.check{display:flex;align-items:center;gap:10px;min-height:46px;padding:6px 12px;border-radius:12px;background:#fff;cursor:pointer;margin-bottom:8px}
+.check input{width:20px;height:20px;accent-color:var(--navy)}
+.check span:last-child{margin-inline-start:auto;font-weight:700;white-space:nowrap}
+.qty{display:inline-flex;align-items:center;gap:6px;background:#fff;border-radius:12px;padding:3px}
+.qty button{width:40px;height:40px;border-radius:10px;border:0;background:var(--cream);color:var(--navy);font-size:20px}
+.qty output{min-width:2ch;text-align:center;font-weight:700}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.sum{font-family:"Baloo Bhaijaan 2";font-size:28px;font-weight:800;color:var(--navy);white-space:nowrap}
+.item{background:#fff;border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.item h4{margin:0;font-size:17px;color:var(--navy)}
+.item ul{margin:4px 0 8px;padding-inline-start:18px;font-size:14px;color:#4a4f63}
+.item .acts{display:flex;gap:8px;align-items:center}
+.item .acts button.t{border:0;background:none;color:var(--sand);text-decoration:underline;min-height:40px;padding:0 6px;font-size:14px}
+.custom{margin-top:22px;background:var(--navy);color:var(--cream);border-radius:22px;padding:26px 28px;display:grid;grid-template-columns:1fr auto;gap:18px 30px;align-items:center}
+.custom h3{font-size:26px}
+.custom p{margin:6px 0 0;opacity:.85;max-width:40em}
+.custom .cend{display:grid;gap:12px;justify-items:stretch;min-width:240px}
+.custom .price{color:var(--wool);text-align:center}
+.custom .add{background:var(--wool);color:var(--navy)}
+.dims{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.dims label{font-size:14px;color:var(--sand);display:grid;gap:4px}
+.dims>span{padding-bottom:12px;color:var(--sand)}
+.upload{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px;border:2px dashed #cfc5ba;border-radius:16px;background:#fff;color:var(--navy);cursor:pointer;text-align:center;font-weight:700}
+.upload svg{width:34px;height:34px;color:var(--wool)}
+.upload:hover{border-color:var(--wool)}
+.thumb{display:flex;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:10px}
+.thumb img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.mini{width:64px;height:64px;object-fit:cover;border-radius:10px;margin-top:8px}
+.hint a{color:inherit;font-weight:700}
+@media(max-width:680px){body:not(.edit) .sk{display:none}}
+.hint{background:#fff6e5;border-radius:14px;padding:12px 14px;font-size:14px;color:#6b5434;margin:4px 0 0}
+@media(max-width:680px){.custom{grid-template-columns:1fr}.custom .cend{min-width:0}}
+.empty{text-align:center;padding:30px 10px;color:var(--sand)}
+.empty img{margin:0 auto 10px;width:70px}
+.muted{font-size:14px;color:var(--sand)}
+.err{color:#b3261e;font-size:14px;min-height:1em}
+
+/* steps + care */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;counter-reset:s}
+.step{background:rgba(240,235,231,.06);border:1px solid rgba(240,235,231,.12);border-radius:20px;padding:20px}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--wool);color:var(--navy);font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:20px;margin-bottom:10px}
+.step p{margin:4px 0 0;opacity:.85;font-size:16px}
+.care{background:var(--cream);color:var(--ink)}
+.care h2{color:var(--navy)}
+.care .sub{color:var(--sand)}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px}
+.cgrid div{background:#fff;border-radius:20px;padding:20px}
+.cgrid h3{color:var(--navy);font-size:20px}
+.cgrid p{margin:6px 0 0;font-size:16px}
+.cgrid svg{width:38px;height:38px;color:var(--wool);margin-bottom:6px}
+
+/* contact */
+.contact{background:var(--deep)}
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.social{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.social a{display:flex;flex-direction:column;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:700}
+.social svg{width:30px;height:30px;box-sizing:content-box;padding:20px;border-radius:50%;background:rgba(240,235,231,.08);color:var(--cream);transition:background .2s,color .2s}
+.social a:hover svg{background:var(--wool);color:var(--navy)}
+footer{text-align:center;padding:26px 16px 90px;font-size:15px;opacity:.7;background:var(--deep);border-top:1px solid rgba(240,235,231,.08)}
+footer p{margin:0 0 8px}
+.cts{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;opacity:.85;min-height:32px}
+.cts:hover{opacity:1;color:var(--wool)}
+.cts img{width:20px;height:20px}
+.fab{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:30;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);display:none}
+.fab.on{display:inline-flex}
+
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.steps,.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+  .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+  .grid,.steps,.cgrid{grid-template-columns:1fr}
+  nav .links{display:none}
+  nav .wrap{justify-content:space-between}
+  .photo{width:min(270px,80%)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .float{animation:bob 5s ease-in-out infinite}
+  @keyframes bob{50%{translate:0 -8px}}
+}
+@media(prefers-reduced-motion:reduce){.sheet,.drawer,.scrim{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/wordmark.png" alt="دفء" width="108" height="40"></a>
+    <div class="links">
+      <a href="#shop">المنتجات</a>
+      <a href="#how">طريقة الطلب</a>
+      <a href="#care">طريقة الغسيل</a>
+      <a href="#contact">تواصل معنا</a>
+    </div>
+    <button class="btn cartbtn" type="button" data-open-cart aria-label="فتح السلة">السلة <span class="badge" data-count>0</span></button>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <img class="logo" src="assets/logo.png" alt="شعار دفء، قطة تلعب بكرة صوف" width="360" height="177">
+      <h1>دفء تحسّه من أول لمسة</h1>
+      <p>بطانيات وأصواف مختارة لليالي الشتاء، من الصوف التركي، تُصنع بكل حُب وباللون والتفاصيل اللي تختارها.</p>
+      <div class="cta">
+        <a class="btn wa" href="#shop">اختر منتجك</a>
+        <a class="btn ghost" href="#how">كيف أطلب؟</a>
+      </div>
+    </div>
+    <div class="photo">
+      <img src="assets/hero.png" alt="بطانية صوف منسوجة على كنبة بجانب نافذة، مع عبارة بطانيات وأصواف مختارة لليالي الشتاء" width="250" height="404">
+    </div>
+  </div>
+</header>
+
+<section class="band shop" id="shop">
+  <div class="wrap">
+    <h2>المنتجات</h2>
+    <p class="sub">اختر المنتج، وحدد المقاس والألوان والإضافات، وأضفه للسلة. أو اطلب قطعة مخصصة بفكرتك.</p>
+    <div class="grid" id="products"></div>
+    <div class="custom">
+      <div>
+        <h3>طلب مخصص</h3>
+        <p>عندك فكرة معينة؟ اختر المقاس والألوان اللي تبيها، وأرفق صورة للشكل المطلوب، ونصنعها لك.</p>
+      </div>
+      <div class="cend"><span class="price">حسب الطلب</span><button class="btn add" type="button" data-pick="custom">ابدأ طلبك المخصص</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="band how" id="how">
+  <div class="wrap">
+    <h2>طريقة الطلب</h2>
+    <p class="sub">كل الطلبات تتم عبر واتساب.</p>
+    <div class="steps">
+      <div class="step"><h3>اختر منتجك</h3><p>بطانية بالمقاس اللي يناسبك، شال، سكارف، أو بطانية أطفال.</p></div>
+      <div class="step"><h3>حدد تفضيلاتك</h3><p>اللون، والإضافات مثل اسم أو حرف أو قلوب ونجوم وفيونكات.</p></div>
+      <div class="step"><h3>أرسل السلة على واتساب</h3><p>بنجهز لك رسالة فيها كل تفاصيل طلبك، تضغط إرسال بس.</p></div>
+      <div class="step"><h3>نصنعها لك بحُب</h3><p>نأكد معك التفاصيل، ولا تنسى تشاركنا تصويرك لما توصلك!</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band care" id="care">
+  <div class="wrap">
+    <h2>طريقة الغسيل</h2>
+    <p class="sub">عشان تبقى بطانيتك بنفس النعومة والجودة لفترة أطول.</p>
+    <div class="cgrid">
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h16l-1.5 10a2 2 0 0 1-2 1.7h-9a2 2 0 0 1-2-1.7Z"/><path d="M6 13c2 1.3 4 1.3 6 0s4-1.3 6 0"/></svg>
+        <h3>الغسيل</h3><p>يُفضّل الغسيل اليدوي.</p></div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0Z"/><path d="M12 11v6"/></svg>
+        <h3>درجة الحرارة</h3><p>ماء بارد أو فاتر لا يتجاوز ٣٠° مئوية.</p></div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 3h6v3l2 3v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V9l2-3Z"/><path d="M7 13h10"/></svg>
+        <h3>المنظفات</h3><p>مسحوق سائل لطيف، وتجنّب المبيّضات نهائياً.</p></div>
+      <div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18"/><path d="M6 7v4c0 3 2 5 6 5s6-2 6-5V7"/><path d="M12 16v5"/></svg>
+        <h3>التجفيف</h3><p>تجفيف هوائي في مكان مظلل وجيد التهوية، بدون مجفف حراري أو عصر قوي.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>تواصل معنا</h2>
+      <p class="sub">شكراً لاختيارك متجرنا، سعداء بالتعامل معك ولكونك جزء رائع من نجاحنا.</p>
+    </div>
+    <div class="social">
+      <a href="https://wa.me/966535230727" target="_blank" rel="noopener" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Z"/></svg><span>واتساب</span></a>
+      <a href="https://www.instagram.com/dafa_storee1" target="_blank" rel="noopener" aria-label="انستقرام"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg><span>انستقرام</span></a>
+      <a href="https://www.tiktok.com/@dafa_storee0" target="_blank" rel="noopener" aria-label="تيك توك"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.1a7.4 7.4 0 0 1-4-1.3v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v3.2a2.5 2.5 0 1 0 1.6 2.3V3Z"/></svg><span>تيك توك</span></a>
+      <a href="tel:+966535230727" aria-label="اتصال"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 3h3l2 5-2 1.5a11 11 0 0 0 6.5 6.5L16 14l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg><span>اتصال</span></a>
+    </div>
+  </div>
+</section>
+<footer>
+  <p>© <span id="yr">2026</span> دفء · جميع الحقوق محفوظة</p>
+  <a class="cts" href="https://corets.vercel.app" target="_blank" rel="noopener">تصميم وتطوير <img src="assets/cts.png" alt="" width="20" height="20"> كور تيك سلوشنز</a>
+</footer>
+
+<button class="btn wa fab" type="button" data-open-cart>عرض السلة · <span data-total>٠ ر.س</span></button>
+
+<div class="etb" id="etb" dir="rtl">
+  <b>تعديل الرسمات</b><span class="muted">اسحب الرسمة لمكانها، واضغط عليها عشان تغير حجمها ودورانها.</span>
+  <label>الحجم <input type="range" id="eW" min="30" max="300"></label>
+  <label>الدوران <input type="range" id="eR" min="-45" max="45"></label>
+  <button type="button" id="eHide">إخفاء / إظهار</button>
+  <label>إضافة <select id="eAdd"><option value="">اختر رسمة</option><option value="star-cat">قطة النجمة</option><option value="yarn-cat">قطة كرة الصوف</option><option value="cat-wizard">قطة الساحر</option><option value="wand">العصا السحرية</option><option value="stars">النجوم</option></select></label>
+  <button type="button" id="eDel">حذف المضافة</button>
+  <button type="button" id="eReset">رجّع الأصل</button>
+  <button type="button" class="go" id="eCopy">نسخ الإعدادات</button>
+  <textarea id="eOut" readonly hidden aria-label="الإعدادات"></textarea>
+</div>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="hd"><h3 id="shTitle">المنتج</h3><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+  <div class="bd" id="shBody"></div>
+  <div class="ft">
+    <div class="err" id="shErr"></div>
+    <div class="row">
+      <div class="qty"><button type="button" id="qMinus" aria-label="إنقاص">−</button><output id="qOut">١</output><button type="button" id="qPlus" aria-label="زيادة">+</button></div>
+      <span class="sum" id="shSum"></span>
+    </div>
+    <button class="btn navy" type="button" id="shAdd">أضف للسلة</button>
+  </div>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="crTitle">
+  <div class="hd"><h3 id="crTitle">سلتك</h3><button class="x" type="button" data-close aria-label="إغلاق">×</button></div>
+  <div class="bd" id="crBody"></div>
+  <div class="ft">
+    <div class="row"><span>الإجمالي</span><span class="sum" data-total>٠ ر.س</span></div>
+    <a class="btn wa" id="sendWa" href="https://wa.me/966535230727" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.2.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1Z"/></svg>
+      أرسل الطلب على واتساب
+    </a>
+    <button class="btn" type="button" data-close style="background:#fff;color:var(--navy);min-height:44px">متابعة التسوق</button>
+    <span class="muted">السعر النهائي والتوصيل يتأكد معك في المحادثة.</span>
+  </div>
+</div>
+
+<script>
+{
+const PHONE="966535230727";
+const PRODUCTS=[
+  {id:"blanket",n:"بطانية دفء",sizes:[{k:"S",d:"120 × 90 سم",p:180},{k:"M",d:"110 × 120 سم",p:200},{k:"L",d:"120 × 170 سم",p:260}]},
+  {id:"kids",n:"بطانية أطفال",sizes:[{k:"",d:"90 × 90 سم",p:140}]},
+  {id:"shawl",n:"شال",sizes:[{k:"",d:"60 × 150 سم",p:200}]},
+  {id:"scarf",n:"شال رقبة (سكارف)",sizes:[{k:"",d:"200 × 20 سم",p:120}]},
+  {id:"custom",n:"طلب مخصص",custom:true,sizes:[]}
+];
+const TYPES=["بطانية","بطانية أطفال","شال","سكارف","شيء ثاني"];
+const EXTRAS=[
+  {id:"edge",n:"أطراف أو اسم",p:20,text:"اكتب الاسم (اختياري لو تبي أطراف فقط)"},
+  {id:"letter",n:"حرف أو حرفين",p:15,text:"اكتب الحرف أو الحرفين"},
+  {id:"deco",n:"قلوب أو نجوم أو فيونكات",p:25,text:"أي شكل تبي؟ قلوب، نجوم، فيونكات"}
+];
+const COLORS=[["بيج","#d8c3ab"],["بني","#7a5a44"],["كحلي","#292F47"],["أبيض","#f7f5f2"],["رمادي","#9a9ca3"],["وردي","#e9b8c4"],["سماوي","#C5D5E4"]];
+const ar=n=>Number(n).toLocaleString("ar-SA");
+const rs=n=>ar(n)+" ر.س";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const dim=d=>`<bdi dir="ltr">${d.replace(" سم","")}</bdi> سم`;
+const prod=id=>PRODUCTS.find(x=>x.id===id);
+
+// product grid
+$("products").innerHTML=PRODUCTS.filter(p=>!p.custom).map(p=>{
+  const min=Math.min(...p.sizes.map(s=>s.p));
+  const multi=p.sizes.length>1;
+  return `<article class="card"><h3>${p.n}</h3>
+  <div class="foot"><span class="price">${multi?'<small>من</small> ':""}${ar(min)}<small>ر.س</small></span>
+  <button class="btn navy add" type="button" data-pick="${p.id}">أضف للسلة</button></div></article>`}).join("");
+
+// state
+function norm(it){
+  if(!it||!prod(it.pid))return null;
+  if(!Array.isArray(it.colors)){it.colors=[];it.colorText=it.color||""}
+  delete it.color;
+  it.extras=Array.isArray(it.extras)?it.extras:[];
+  it.qty=Math.max(1,Math.min(20,+it.qty||1));
+  if(prod(it.pid).custom)it.c=Object.assign({type:"",w:"",h:"",img:"",desc:""},it.c);
+  return it;
+}
+let cart=[];
+try{cart=JSON.parse(localStorage.getItem("dafa-cart")||"[]");cart=Array.isArray(cart)?cart.map(norm).filter(Boolean):[]}catch(e){cart=[]}
+const save=()=>{
+  try{localStorage.setItem("dafa-cart",JSON.stringify(cart))}
+  catch(e){try{localStorage.setItem("dafa-cart",JSON.stringify(cart.map(it=>it.c?{...it,c:{...it.c,img:""}}:it)))}catch(_){}}
+};
+const unit=it=>{const p=prod(it.pid);if(p.custom)return null;const s=p.sizes[it.size]||p.sizes[0];return s.p+it.extras.reduce((a,e)=>a+(EXTRAS.find(x=>x.id===e.id)?.p||0),0)};
+const total=()=>cart.reduce((a,it)=>a+(unit(it)??0)*it.qty,0);
+const hasCustom=()=>cart.some(it=>prod(it.pid).custom);
+const totalText=()=>{const t=total();if(!hasCustom())return rs(t);return t?rs(t)+" + مخصص":"حسب الطلب"};
+const colorList=it=>[...it.colors,...(it.colorText.trim()?[it.colorText.trim()]:[])].join("، ");
+
+// overlays
+let lastFocus=null;
+function openPanel(el){lastFocus=document.activeElement;$("scrim").classList.add("on");el.classList.add("on");document.body.classList.add("lock");setTimeout(()=>el.querySelector(".x").focus(),50)}
+function closeAll(){for(const el of [$("sheet"),$("drawer"),$("scrim")])el.classList.remove("on");document.body.classList.remove("lock");lastFocus&&lastFocus.focus&&lastFocus.focus()}
+$("scrim").addEventListener("click",closeAll);
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeAll));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll()});
+
+// customise sheet
+let draft=null,editIndex=-1;
+function openSheet(pid,idx){
+  const p=prod(pid);
+  editIndex=idx??-1;
+  draft=idx!=null?JSON.parse(JSON.stringify(cart[idx])):norm({pid,size:p.sizes.length>1?-1:0,colors:[],colorText:"",extras:[],note:"",qty:1});
+  $("shTitle").textContent=p.n;
+  $("shAdd").textContent=editIndex>=0?"حفظ التعديل":"أضف للسلة";
+  renderSheet();openPanel($("sheet"));
+}
+function colorsHtml(){
+  return `<div class="field"><span class="f">الألوان <span class="muted" style="font-weight:400">(تقدر تختار أكثر من لون)</span></span><div class="chips" style="margin-bottom:10px">${COLORS.map(([n,c])=>`<button type="button" class="chip" data-color="${n}" aria-pressed="${draft.colors.includes(n)}"><span class="dot" style="background:${c}"></span>${n}</button>`).join("")}</div>
+  <input type="text" id="colorIn" placeholder="ألوان ثانية أو طريقة الدمج (مثال: أطراف كحلي)" value="${esc(draft.colorText)}" aria-label="ألوان ثانية"></div>`;
+}
+function renderSheet(){
+  const p=prod(draft.pid);
+  let h="";
+  if(p.custom){
+    const c=draft.c;
+    h+=`<p class="muted" style="margin-top:0">صمّم قطعتك بالمقاس والألوان اللي تبيها، وأرفق صورة للشكل المطلوب. السعر نحدده معك على واتساب.</p>`;
+    h+=`<div class="field"><span class="f">نوع القطعة</span><div class="chips">${TYPES.map(t=>`<button type="button" class="chip" data-type="${t}" aria-pressed="${c.type===t}">${t}</button>`).join("")}</div></div>`;
+    h+=`<div class="field"><span class="f">المقاس بالسنتيمتر</span><div class="dims"><label>العرض<input type="text" inputmode="numeric" id="wIn" value="${esc(c.w)}" placeholder="مثال: 120"></label><span aria-hidden="true">×</span><label>الطول<input type="text" inputmode="numeric" id="hIn" value="${esc(c.h)}" placeholder="مثال: 160"></label></div><p class="muted" style="margin:6px 0 0">إذا مو متأكد من المقاس اتركه، ونساعدك نحدده.</p></div>`;
+    h+=`<div class="field"><span class="f">صورة الطلب</span>${c.img?`<div class="thumb"><img src="${c.img}" alt="الصورة المرفقة"><button type="button" class="chip" id="rmImg">إزالة الصورة</button></div>`:`<label class="upload" for="imgIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>أرفق صورة للشكل اللي تبيه</span></label>`}<input type="file" id="imgIn" accept="image/*" hidden></div>`;
+    h+=colorsHtml();
+    h+=`<div class="field"><span class="f">الإضافات</span>${EXTRAS.map(x=>{const on=draft.extras.find(e=>e.id===x.id);return `<label class="check"><input type="checkbox" data-extra="${x.id}" ${on?"checked":""}><span>${x.n}</span></label>${on?`<input type="text" data-extext="${x.id}" placeholder="${x.text}" value="${esc(on.text||"")}" style="margin:-2px 0 10px">`:""}`}).join("")}</div>`;
+    h+=`<div class="field" style="margin:0"><label class="f" for="descIn">وصف الطلب</label><textarea id="descIn" placeholder="اكتب فكرتك: الشكل، النقشة، المناسبة، أي تفاصيل">${esc(c.desc)}</textarea></div>`;
+  }else{
+    h+=`<p class="muted" style="margin-top:0">الخامة: صوف تركي${p.sizes.length>1?"":` · المقاس: ${dim(p.sizes[0].d)}`}</p>`;
+    if(p.sizes.length>1)h+=`<div class="field"><span class="f">المقاس</span><div class="chips">${p.sizes.map((s,i)=>`<button type="button" class="chip" data-size="${i}" aria-pressed="${draft.size===i}"><b>${s.k}</b> · ${dim(s.d)}<small>${rs(s.p)}</small></button>`).join("")}</div></div>`;
+    h+=colorsHtml();
+    h+=`<div class="field"><span class="f">الإضافات</span>${EXTRAS.map(x=>{const on=draft.extras.find(e=>e.id===x.id);return `<label class="check"><input type="checkbox" data-extra="${x.id}" ${on?"checked":""}><span>${x.n}</span><span>+${rs(x.p)}</span></label>${on?`<input type="text" data-extext="${x.id}" placeholder="${x.text}" value="${esc(on.text||"")}" style="margin:-2px 0 10px">`:""}`}).join("")}</div>`;
+    h+=`<div class="field" style="margin:0"><label class="f" for="noteIn">ملاحظات</label><textarea id="noteIn" placeholder="أي تفاصيل ثانية تحب نعرفها">${esc(draft.note)}</textarea></div>`;
+  }
+  $("shBody").innerHTML=h;
+  $("shErr").textContent="";
+  updateSheetSum();
+}
+function updateSheetSum(){
+  $("qOut").textContent=ar(draft.qty);
+  const u=unit(draft);
+  $("shSum").textContent=u==null?"السعر حسب الطلب":draft.size<0?"اختر المقاس":rs(u*draft.qty);
+}
+function loadImage(file){
+  if(!file||!file.type.startsWith("image/")){$("shErr").textContent="اختر ملف صورة";return}
+  const url=URL.createObjectURL(file);const img=new Image();
+  img.onload=()=>{
+    const max=900,k=Math.min(1,max/Math.max(img.width,img.height));
+    const cv=document.createElement("canvas");cv.width=Math.round(img.width*k);cv.height=Math.round(img.height*k);
+    cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
+    draft.c.img=cv.toDataURL("image/jpeg",.82);URL.revokeObjectURL(url);renderSheet();
+  };
+  img.onerror=()=>{$("shErr").textContent="ما قدرنا نقرأ الصورة، جرّب صورة ثانية";URL.revokeObjectURL(url)};
+  img.src=url;
+}
+$("shBody").addEventListener("click",e=>{
+  const s=e.target.closest("[data-size]");if(s){draft.size=+s.dataset.size;renderSheet();return}
+  const t=e.target.closest("[data-type]");if(t){draft.c.type=draft.c.type===t.dataset.type?"":t.dataset.type;renderSheet();return}
+  if(e.target.closest("#rmImg")){draft.c.img="";renderSheet();return}
+  const c=e.target.closest("[data-color]");
+  if(c){const n=c.dataset.color;draft.colors=draft.colors.includes(n)?draft.colors.filter(x=>x!==n):[...draft.colors,n];c.setAttribute("aria-pressed",draft.colors.includes(n))}
+});
+$("shBody").addEventListener("change",e=>{
+  if(e.target.id==="imgIn"){loadImage(e.target.files[0]);return}
+  const x=e.target.dataset.extra;if(!x)return;
+  if(e.target.checked)draft.extras.push({id:x,text:""});else draft.extras=draft.extras.filter(v=>v.id!==x);
+  renderSheet();const t=$("shBody").querySelector(`[data-extext="${x}"]`);t&&t.focus();
+});
+$("shBody").addEventListener("input",e=>{
+  const t=e.target;
+  if(t.id==="colorIn")draft.colorText=t.value;
+  else if(t.id==="noteIn")draft.note=t.value;
+  else if(t.id==="descIn")draft.c.desc=t.value;
+  else if(t.id==="wIn")draft.c.w=t.value;
+  else if(t.id==="hIn")draft.c.h=t.value;
+  else if(t.dataset.extext){const v=draft.extras.find(x=>x.id===t.dataset.extext);if(v)v.text=t.value}
+});
+$("qPlus").addEventListener("click",()=>{draft.qty=Math.min(20,draft.qty+1);updateSheetSum()});
+$("qMinus").addEventListener("click",()=>{draft.qty=Math.max(1,draft.qty-1);updateSheetSum()});
+$("shAdd").addEventListener("click",()=>{
+  const p=prod(draft.pid);
+  if(draft.size<0){$("shErr").textContent="اختر المقاس أولاً";return}
+  if(p.custom&&!draft.c.img&&!draft.c.desc.trim()){$("shErr").textContent="أرفق صورة أو اكتب وصف لطلبك";return}
+  if(!colorList(draft)){$("shErr").textContent="اختر لون واحد على الأقل أو اكتبه";return}
+  if(editIndex>=0)cart[editIndex]=draft;else cart.push(draft);
+  save();renderCart();closeAll();openPanel($("drawer"));
+});
+
+// cart
+function sizeOf(it,html){
+  const p=prod(it.pid);
+  if(p.custom){const c=it.c;const t=c.type?` (${c.type})`:"";return p.n+t}
+  const s=p.sizes[it.size];const d=html?dim(s.d):s.d;
+  return p.n+(s.k?` مقاس ${s.k} (${d})`:` (${d})`);
+}
+function customSize(c,html){const w=String(c.w).trim(),h=String(c.h).trim();if(!w&&!h)return "";const d=`${w||"؟"} × ${h||"؟"}`;return html?`<bdi dir="ltr">${esc(d)}</bdi> سم`:d+" سم"}
+function renderCart(){
+  const n=cart.reduce((a,it)=>a+it.qty,0);
+  document.querySelectorAll("[data-count]").forEach(e=>e.textContent=ar(n));
+  document.querySelectorAll("[data-total]").forEach(e=>e.textContent=totalText());
+  document.querySelector(".fab").classList.toggle("on",n>0);
+  const send=$("sendWa");
+  if(!cart.length){
+    $("crBody").innerHTML=`<div class="empty"><p>سلتك فاضية.<br>اختر منتج وحدد تفضيلاتك.</p><a class="btn navy" href="#shop" data-close-link>تصفح المنتجات</a></div>`;
+    send.setAttribute("aria-disabled","true");send.style.opacity=".45";send.style.pointerEvents="none";return;
+  }
+  send.removeAttribute("aria-disabled");send.style.opacity="";send.style.pointerEvents="";
+  const anyImg=cart.some(it=>it.c&&it.c.img);
+  $("crBody").innerHTML=cart.map((it,i)=>{
+    const u=unit(it),c=it.c;
+    return `<div class="item"><div class="row"><h4>${sizeOf(it,true)}</h4><span class="price" style="font-size:19px">${u==null?"حسب الطلب":rs(u*it.qty)}</span></div>
+  ${c&&c.img?`<img class="mini" src="${c.img}" alt="صورة الطلب المرفقة">`:""}
+  <ul>${c&&customSize(c)?`<li>المقاس: ${customSize(c,true)}</li>`:""}<li>الألوان: ${esc(colorList(it))}</li>${it.extras.map(e=>{const x=EXTRAS.find(v=>v.id===e.id);return `<li>${x.n}${e.text?`: ${esc(e.text)}`:""}</li>`}).join("")}${c&&c.desc?`<li>الوصف: ${esc(c.desc)}</li>`:""}${it.note?`<li>ملاحظات: ${esc(it.note)}</li>`:""}</ul>
+  <div class="acts"><div class="qty"><button type="button" data-dec="${i}" aria-label="إنقاص">−</button><output>${ar(it.qty)}</output><button type="button" data-inc="${i}" aria-label="زيادة">+</button></div>
+  <button class="t" type="button" data-edit="${i}">تعديل</button><button class="t" type="button" data-del="${i}">حذف</button></div></div>`}).join("")+
+  (anyImg?(shareFiles()?`<p class="hint">لما تضغط «أرسل الطلب مع الصورة» بتطلع لك قائمة المشاركة: اختر واتساب ثم محادثة دفء <bdi dir="ltr">0535230727</bdi>، والصورة بتنرسل مع تفاصيل الطلب.<br><a href="${waLink()}" target="_blank" rel="noopener">أو أرسل النص فقط وأرفق الصورة بنفسك</a></p>`:`<p class="hint">جهازك ما يدعم إرسال الصورة تلقائياً، فبعد ما تضغط إرسال، أرفق صورة الطلب في محادثة واتساب.</p>`):"")+
+  `<div class="field" style="margin-top:16px"><label class="f" for="custName">اسمك (اختياري)</label><input type="text" id="custName" value="${esc(meta.name)}"></div>
+   <div class="field" style="margin:0"><label class="f" for="custCity">المدينة / الحي (اختياري)</label><input type="text" id="custCity" value="${esc(meta.city)}"></div>`;
+  send.href=waLink();
+  send.lastChild.textContent=anyImg&&shareFiles()?" أرسل الطلب مع الصورة":" أرسل الطلب على واتساب";
+}
+function dataFile(url,name){
+  const [h,b]=url.split(",");const bin=atob(b);const u=new Uint8Array(bin.length);
+  for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  return new File([u],name,{type:(h.match(/data:([^;]+)/)||[])[1]||"image/jpeg"});
+}
+function orderFiles(){return cart.filter(it=>it.c&&it.c.img).map((it,i)=>dataFile(it.c.img,`dafa-order-${i+1}.jpg`))}
+let shareOk=null;
+function shareFiles(){
+  if(shareOk!==null)return shareOk;
+  try{shareOk=!!(navigator.canShare&&navigator.canShare({files:[new File([new Uint8Array([1])],"t.jpg",{type:"image/jpeg"})]}))}catch(e){shareOk=false}
+  return shareOk;
+}
+$("sendWa").addEventListener("click",async e=>{
+  const files=orderFiles();
+  if(!files.length||!shareFiles())return;
+  let ok=false;try{ok=navigator.canShare({files})}catch(_){}
+  if(!ok)return;
+  e.preventDefault();
+  try{await navigator.share({files,text:waText()})}
+  catch(err){if(err&&err.name==="AbortError")return;shareOk=false;renderCart();$("crBody").scrollTop=1e6}
+});
+let meta={name:"",city:""};
+try{meta=Object.assign(meta,JSON.parse(localStorage.getItem("dafa-meta")||"{}"))}catch(e){}
+function waLink(){return `https://wa.me/${PHONE}?text=${encodeURIComponent(waText())}`}
+function waText(){
+  let m="مرحباً دفء، أبغى أطلب:\n";
+  cart.forEach((it,i)=>{
+    const u=unit(it),c=it.c;
+    m+=`\n${i+1}) ${sizeOf(it)} × ${it.qty}\n`;
+    if(c&&customSize(c))m+=`   المقاس: ${customSize(c)}\n`;
+    m+=`   الألوان: ${colorList(it)}\n`;
+    it.extras.forEach(e=>{const x=EXTRAS.find(v=>v.id===e.id);m+=`   + ${x.n}${e.text?`: ${e.text}`:""}\n`});
+    if(c&&c.desc.trim())m+=`   الوصف: ${c.desc.trim()}\n`;
+    if(c&&c.img)m+=`   صورة الطلب: مرفقة\n`;
+    if(it.note)m+=`   ملاحظات: ${it.note}\n`;
+    m+=`   السعر: ${u==null?"حسب الطلب":u*it.qty+" ر.س"}\n`;
+  });
+  const t=total();
+  m+=hasCustom()?(t?`\nالإجمالي التقريبي: ${t} ر.س + سعر الطلب المخصص`:`\nالسعر: حسب الطلب`):`\nالإجمالي التقريبي: ${t} ر.س`;
+  if(meta.name.trim())m+=`\nالاسم: ${meta.name.trim()}`;
+  if(meta.city.trim())m+=`\nالمدينة: ${meta.city.trim()}`;
+  return m;
+}
+$("crBody").addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;
+  if(t.hasAttribute("data-close-link")){closeAll();return}
+  const d=t.dataset;
+  if(d.inc!=null)cart[+d.inc].qty=Math.min(20,cart[+d.inc].qty+1);
+  else if(d.dec!=null){const it=cart[+d.dec];if(it.qty>1)it.qty--;else cart.splice(+d.dec,1)}
+  else if(d.del!=null)cart.splice(+d.del,1);
+  else if(d.edit!=null){const i=+d.edit;closeAll();openSheet(cart[i].pid,i);return}
+  else return;
+  save();renderCart();
+document.getElementById("yr").textContent=new Date().getFullYear();
+});
+$("crBody").addEventListener("input",e=>{
+  if(e.target.id==="custName")meta.name=e.target.value;else if(e.target.id==="custCity")meta.city=e.target.value;else return;
+  try{localStorage.setItem("dafa-meta",JSON.stringify(meta))}catch(_){}
+  $("sendWa").href=waLink();
+});
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-pick]");if(p){openSheet(p.dataset.pick);return}
+  if(e.target.closest("[data-open-cart]")){renderCart();openPanel($("drawer"))}
+});
+renderCart();
+}
+// drawings (positions in % of their section; "photo" = the hero photo frame)
+{
+const DEFAULT=[{"id":"a","src":"star-cat","in":"shop","x":57.4,"y":96.3,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"shop","x":3.1,"y":16.6,"w":96,"r":28},{"id":"d","src":"wand","in":"care","x":52.5,"y":11.6,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
+const EDIT=location.hash==="#edit";
+let L=JSON.parse(JSON.stringify(DEFAULT));
+if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers")||"null");if(Array.isArray(v))L=v}catch(e){}}
+const host=k=>k==="photo"?document.querySelector(".photo"):document.getElementById(k);
+const els=new Map();
+function place(o){
+  let el=els.get(o.id);
+  if(!el){el=document.createElement("img");el.className="st"+(o.in==="photo"?"":" sk");el.alt="";el.draggable=false;el.dataset.id=o.id;els.set(o.id,el)}
+  const h=host(o.in);if(el.parentNode!==h)h.appendChild(el);
+  el.src=`assets/${o.src}.png`;
+  Object.assign(el.style,{left:o.x+"%",top:o.y+"%",width:o.w+"px",transform:`rotate(${o.r}deg)`});
+  el.classList.toggle("off",!!o.hide);
+}
+function all(){for(const [id,el] of els)if(!L.find(o=>o.id===id)){el.remove();els.delete(id)}L.forEach(place)}
+all();
+if(EDIT){
+  document.body.classList.add("edit");
+  let sel=null;
+  const $=id=>document.getElementById(id);
+  const keep=()=>{try{localStorage.setItem("dafa-stickers",JSON.stringify(L))}catch(e){}};
+  function select(o){sel=o;els.forEach(e=>e.classList.toggle("sel",o&&e.dataset.id===o.id));if(o){$("eW").value=o.w;$("eR").value=o.r}}
+  function sectionAt(y){for(const id of ["top","shop","how","care","contact"]){const r=document.getElementById(id).getBoundingClientRect();if(y>=r.top&&y<=r.bottom)return id}return "shop"}
+  document.addEventListener("pointerdown",e=>{
+    const el=e.target.closest(".st");if(!el)return;
+    e.preventDefault();const o=L.find(v=>v.id===el.dataset.id);select(o);
+    el.setPointerCapture(e.pointerId);
+    const sx=e.clientX,sy=e.clientY,ox=o.x,oy=o.y,hr=el.parentNode.getBoundingClientRect();
+    const mv=ev=>{o.x=+(ox+(ev.clientX-sx)/hr.width*100).toFixed(1);o.y=+(oy+(ev.clientY-sy)/hr.height*100).toFixed(1);place(o)};
+    const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);
+      // move to the section it was dropped in
+      if(o.in!=="photo"){const r=el.getBoundingClientRect();const to=sectionAt(r.top+r.height/2);if(to!==o.in){const nr=document.getElementById(to==="top"?"top":to).getBoundingClientRect();o.in=to;o.x=+((r.left-nr.left)/nr.width*100).toFixed(1);o.y=+((r.top-nr.top)/nr.height*100).toFixed(1);place(o)}}
+      keep()};
+    el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);
+  });
+  $("eW").addEventListener("input",e=>{if(sel){sel.w=+e.target.value;place(sel);keep()}});
+  $("eR").addEventListener("input",e=>{if(sel){sel.r=+e.target.value;place(sel);keep()}});
+  $("eHide").addEventListener("click",()=>{if(sel){sel.hide=!sel.hide;place(sel);keep()}});
+  $("eAdd").addEventListener("change",e=>{
+    const v=e.target.value;if(!v)return;e.target.value="";
+    const sec=sectionAt(innerHeight/2);const r=document.getElementById(sec).getBoundingClientRect();
+    const o={id:"n"+Date.now().toString(36),src:v,in:sec,x:45,y:+((innerHeight/2-r.top)/r.height*100).toFixed(1),w:100,r:0,added:true};
+    L.push(o);place(o);select(o);keep();
+  });
+  $("eDel").addEventListener("click",()=>{if(sel&&sel.added){L=L.filter(o=>o!==sel);sel=null;all();keep()}});
+  $("eReset").addEventListener("click",()=>{L=JSON.parse(JSON.stringify(DEFAULT));sel=null;all();select(null);keep()});
+  $("eCopy").addEventListener("click",async()=>{
+    const txt="DAFA-STICKERS "+JSON.stringify(L.map(({added,...o})=>o));
+    const out=$("eOut");out.value=txt;out.hidden=false;out.select();
+    try{await navigator.clipboard.writeText(txt);$("eCopy").textContent="تم النسخ ✓ أرسله لـ Claude"}catch(e){$("eCopy").textContent="انسخ النص اللي تحت"}
+  });
+}
+}
+</script>
+</body>
+</html>

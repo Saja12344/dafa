@@ -81,7 +81,31 @@ nav .links a:hover{opacity:1;color:var(--wool)}
 .hero p{font-size:19px;max-width:30em;opacity:.9}
 .hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 .photo{position:relative;justify-self:center;width:min(320px,100%)}
-.photo>img:not(.st){width:100%;height:auto;filter:drop-shadow(0 24px 34px rgba(0,0,0,.5));transform:rotate(-2deg)}
+.slides{position:relative;aspect-ratio:640/1161;touch-action:pan-y;cursor:grab;user-select:none}
+.slides img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-drag:none;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .8s cubic-bezier(.4,.1,.2,1),filter .8s;will-change:transform}
+.slides img.p0{z-index:3;transform:none}
+.slides img.p1{z-index:2;transform:translateX(-17%) scale(.9) rotate(-5deg);filter:brightness(.82)}
+.slides img.p2{z-index:1;transform:translateX(17%) scale(.9) rotate(5deg);filter:brightness(.82)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:18px}
+.dots button{width:10px;height:10px;padding:0;border:0;border-radius:99px;background:rgba(240,235,231,.35);cursor:pointer;transition:width .3s,background .3s}
+.dots button.on{width:26px;background:var(--wool)}
+.dots button:focus-visible{outline:2px solid var(--cream);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.slides img{transition:none}}
+.gift{position:relative;margin-top:6px;border-radius:20px;padding:16px;background:linear-gradient(135deg,#fbf3ea,#f3e6da);border:2px dashed #d7bfa9;overflow:hidden}
+.gift>*{position:relative}
+.gift .gh{display:flex;align-items:center;gap:12px}
+.gift .gh svg{width:42px;height:42px;flex:none}
+.gift .gh b{display:block;color:var(--navy);font-size:17px}
+.gift .gh small{color:var(--sand);font-size:13px}
+.sw{margin-inline-start:auto;position:relative;width:52px;height:30px;border-radius:99px;border:0;background:#d9d2cb;cursor:pointer;flex:none;transition:background .25s}
+.sw::after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:right .25s}
+.sw[aria-checked=true]{background:var(--wool)}
+.sw[aria-checked=true]::after{right:25px}
+.gift .gf{display:grid;gap:10px;margin-top:14px}
+.gift .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gift label{font-size:13px;color:var(--sand);display:grid;gap:4px}
+.gift textarea{min-height:76px;resize:vertical}
+.gift .cnt{font-size:12px;color:var(--sand);text-align:left}
 
 /* products */
 .shop{background:var(--sky);color:var(--ink)}
@@ -235,7 +259,12 @@ footer p{margin:0 0 8px}
       </div>
     </div>
     <div class="photo">
-      <img src="assets/hero.jpg" alt="بطانية صوف منسوجة على كنبة بجانب نافذة، مع عبارة بطانيات وأصواف مختارة لليالي الشتاء" width="640" height="1184">
+      <div class="slides" id="slides" aria-roledescription="عرض صور" aria-live="off">
+        <img class="p0" src="assets/hero1.jpg" alt="بطانية كحلية بنجوم بيضاء على كنبة" width="640" height="1161">
+        <img class="p1" src="assets/hero2.jpg" alt="بطانيات دفء ملفوفة في أكياس الهدايا مع الإضافات" width="640" height="1161">
+        <img class="p2" src="assets/hero3.jpg" alt="بطانية رمادية منسوجة على كنبة" width="640" height="1161">
+      </div>
+      <div class="dots" id="dots"><button type="button" class="on" aria-label="الصورة ١"></button><button type="button" aria-label="الصورة ٢"></button><button type="button" aria-label="الصورة ٣"></button></div>
     </div>
   </div>
 </header>
@@ -399,7 +428,8 @@ const save=()=>{
   catch(e){try{localStorage.setItem("dafa-cart",JSON.stringify(cart.map(it=>it.c?{...it,c:{...it.c,img:""}}:it)))}catch(_){}}
 };
 const unit=it=>{const p=prod(it.pid);if(p.custom)return null;const s=p.sizes[it.size]||p.sizes[0];return s.p+it.extras.reduce((a,e)=>a+(EXTRAS.find(x=>x.id===e.id)?.p||0),0)};
-const total=()=>cart.reduce((a,it)=>a+(unit(it)??0)*it.qty,0);
+const GIFT=10;
+const total=()=>cart.reduce((a,it)=>a+(unit(it)??0)*it.qty,0)+(cart.length&&meta.gift.on?GIFT:0);
 const hasCustom=()=>cart.some(it=>prod(it.pid).custom);
 const totalText=()=>{const t=total();if(!hasCustom())return rs(t);return t?rs(t)+" + مخصص":"حسب الطلب"};
 const colorList=it=>[...it.colors,...(it.colorText.trim()?[it.colorText.trim()]:[])].join("، ");
@@ -527,10 +557,19 @@ function renderCart(){
   <div class="acts"><div class="qty"><button type="button" data-dec="${i}" aria-label="إنقاص">−</button><output>${ar(it.qty)}</output><button type="button" data-inc="${i}" aria-label="زيادة">+</button></div>
   <button class="t" type="button" data-edit="${i}">تعديل</button><button class="t" type="button" data-del="${i}">حذف</button></div></div>`}).join("")+
   (anyImg?(shareFiles()?`<p class="hint">لما تضغط «أرسل الطلب مع الصورة» بتطلع لك قائمة المشاركة: اختر واتساب ثم محادثة دفء <bdi dir="ltr">0535230727</bdi>، والصورة بتنرسل مع تفاصيل الطلب.<br><a href="${waLink()}" target="_blank" rel="noopener">أو أرسل النص فقط وأرفق الصورة بنفسك</a></p>`:`<p class="hint">جهازك ما يدعم إرسال الصورة تلقائياً، فبعد ما تضغط إرسال، أرفق صورة الطلب في محادثة واتساب.</p>`):"")+
-  `<div class="field" style="margin-top:16px"><label class="f" for="custName">اسمك (اختياري)</label><input type="text" id="custName" value="${esc(meta.name)}"></div>
+  giftHTML()+`<div class="field" style="margin-top:16px"><label class="f" for="custName">اسمك (اختياري)</label><input type="text" id="custName" value="${esc(meta.name)}"></div>
    <div class="field" style="margin:0"><label class="f" for="custCity">المدينة / الحي (اختياري)</label><input type="text" id="custCity" value="${esc(meta.city)}"></div>`;
   send.href=waLink();
   send.lastChild.textContent=anyImg&&shareFiles()?" أرسل الطلب مع الصورة":" أرسل الطلب على واتساب";
+}
+function giftHTML(){
+  const g=meta.gift;
+  return `<div class="gift"><div class="gh">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="22" rx="4" fill="#292F47"/><rect x="5" y="14" width="38" height="9" rx="3" fill="#BCA28D"/><rect x="21" y="14" width="6" height="28" fill="#f0ebe7"/><path d="M24 14c-3-7-12-9-12-3 0 3 6 3 12 3Zm0 0c3-7 12-9 12-3 0 3-6 3-12 3Z" fill="none" stroke="#BCA28D" stroke-width="3" stroke-linejoin="round"/><path d="M14 31l1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.3 1.3.4-2.6-1.9-1.8 2.6-.4Z" fill="#f0ebe7"/></svg>
+    <div><b>كرت هدية <span style="color:var(--wool)">+${rs(GIFT)}</span></b><small>نكتب رسالتك على كرت لطيف مع الطلب</small></div>
+    <button type="button" class="sw" role="switch" aria-checked="${g.on}" aria-label="إضافة كرت هدية" data-gift-toggle></button></div>
+    ${g.on?`<div class="gf"><div class="two"><label>إلى<input type="text" data-gift="to" value="${esc(g.to)}" maxlength="40"></label><label>من<input type="text" data-gift="from" value="${esc(g.from)}" maxlength="40"></label></div>
+    <label>رسالة الكرت<textarea data-gift="msg" maxlength="160" placeholder="اكتب رسالتك هنا…">${esc(g.msg)}</textarea></label><span class="cnt"><span data-gift-cnt>${ar(g.msg.length)}</span> / ١٦٠</span></div>`:""}</div>`;
 }
 function dataFile(url,name){
   const [h,b]=url.split(",");const bin=atob(b);const u=new Uint8Array(bin.length);
@@ -553,8 +592,8 @@ $("sendWa").addEventListener("click",async e=>{
   try{await navigator.share({files,text:waText()})}
   catch(err){if(err&&err.name==="AbortError")return;shareOk=false;renderCart();$("crBody").scrollTop=1e6}
 });
-let meta={name:"",city:""};
-try{meta=Object.assign(meta,JSON.parse(localStorage.getItem("dafa-meta")||"{}"))}catch(e){}
+let meta={name:"",city:"",gift:{on:false,to:"",from:"",msg:""}};
+try{const v=JSON.parse(localStorage.getItem("dafa-meta")||"{}");meta=Object.assign(meta,v);meta.gift=Object.assign({on:false,to:"",from:"",msg:""},v.gift||{})}catch(e){}
 function waLink(){return `https://wa.me/${PHONE}?text=${encodeURIComponent(waText())}`}
 function waText(){
   let m="مرحباً دفء، أبغى أطلب:\n";
@@ -569,6 +608,8 @@ function waText(){
     if(it.note)m+=`   ملاحظات: ${it.note}\n`;
     m+=`   السعر: ${u==null?"حسب الطلب":u*it.qty+" ر.س"}\n`;
   });
+  const g=meta.gift;
+  if(g.on){m+=`\n🎁 كرت هدية (+${GIFT} ر.س):`;if(g.to.trim())m+=`\n   إلى: ${g.to.trim()}`;if(g.from.trim())m+=`\n   من: ${g.from.trim()}`;m+=g.msg.trim()?`\n   الرسالة: ${g.msg.trim()}`:`\n   الرسالة: (نتفق عليها)`;m+="\n"}
   const t=total();
   m+=hasCustom()?(t?`\nالإجمالي التقريبي: ${t} ر.س + سعر الطلب المخصص`:`\nالسعر: حسب الطلب`):`\nالإجمالي التقريبي: ${t} ر.س`;
   if(meta.name.trim())m+=`\nالاسم: ${meta.name.trim()}`;
@@ -578,6 +619,7 @@ function waText(){
 $("crBody").addEventListener("click",e=>{
   const t=e.target.closest("button,a");if(!t)return;
   if(t.hasAttribute("data-close-link")){closeAll();return}
+  if(t.hasAttribute("data-gift-toggle")){meta.gift.on=!meta.gift.on;try{localStorage.setItem("dafa-meta",JSON.stringify(meta))}catch(_){}const st=$("crBody").scrollTop;renderCart();$("crBody").scrollTop=meta.gift.on?1e6:st;if(meta.gift.on){const f=$("crBody").querySelector("[data-gift=to]");f&&f.focus({preventScroll:true})}return}
   const d=t.dataset;
   if(d.inc!=null)cart[+d.inc].qty=Math.min(20,cart[+d.inc].qty+1);
   else if(d.dec!=null){const it=cart[+d.dec];if(it.qty>1)it.qty--;else cart.splice(+d.dec,1)}
@@ -588,7 +630,9 @@ $("crBody").addEventListener("click",e=>{
 document.getElementById("yr").textContent=new Date().getFullYear();
 });
 $("crBody").addEventListener("input",e=>{
-  if(e.target.id==="custName")meta.name=e.target.value;else if(e.target.id==="custCity")meta.city=e.target.value;else return;
+  const gk=e.target.dataset&&e.target.dataset.gift;
+  if(gk){meta.gift[gk]=e.target.value;if(gk==="msg")$("crBody").querySelector("[data-gift-cnt]").textContent=ar(e.target.value.length)}
+  else if(e.target.id==="custName")meta.name=e.target.value;else if(e.target.id==="custCity")meta.city=e.target.value;else return;
   try{localStorage.setItem("dafa-meta",JSON.stringify(meta))}catch(_){}
   $("sendWa").href=waLink();
 });
@@ -598,12 +642,27 @@ document.addEventListener("click",e=>{
 });
 renderCart();
 }
+// hero slideshow
+{
+const box=document.getElementById("slides"),imgs=[...box.querySelectorAll("img")],dots=[...document.querySelectorAll("#dots button")];
+let i=0,t=null;
+const go=n=>{i=(n+imgs.length)%imgs.length;imgs.forEach((im,k)=>{const d=(k-i+imgs.length)%imgs.length;im.className="p"+d});dots.forEach((d,k)=>{d.classList.toggle("on",k===i);d.setAttribute("aria-current",k===i?"true":"false")})};
+const play=()=>{clearInterval(t);t=setInterval(()=>go(i+1),4500)};
+dots.forEach((d,k)=>d.addEventListener("click",()=>{go(k);play()}));
+let sx=null;
+box.addEventListener("pointerdown",e=>{sx=e.clientX});
+box.addEventListener("pointerup",e=>{if(sx==null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>35){go(i+(dx>0?1:-1));play()}else{go(i+1);play()}});
+box.addEventListener("pointercancel",()=>{sx=null});
+box.addEventListener("mouseenter",()=>clearInterval(t));box.addEventListener("mouseleave",play);
+document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(t):play());
+go(0);play();
+}
 // drawings (positions in % of their section; "photo" = the hero photo frame)
 {
-const DEFAULT=[{"id":"a","src":"star-cat","in":"how-title","x":-42,"y":-80,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"products","x":-6,"y":-24,"w":96,"r":28},{"id":"d","src":"wand","in":"care-title","x":-38,"y":-35,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
+const DEFAULT=[{"id":"a","src":"star-cat","in":"how-title","x":-42,"y":-105,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"products","x":-6,"y":-24,"w":96,"r":28},{"id":"d","src":"wand","in":"care-title","x":-38,"y":-35,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
 const EDIT=location.hash==="#edit";
 let L=JSON.parse(JSON.stringify(DEFAULT));
-if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v4")||"null");if(Array.isArray(v))L=v}catch(e){}}
+if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v5")||"null");if(Array.isArray(v))L=v}catch(e){}}
 const SEC=["top","shop","how","care","contact"];
 const host=k=>k==="photo"?document.querySelector(".photo"):k.endsWith("-title")?document.querySelector("#"+k.slice(0,-6)+" h2"):k==="products"?document.getElementById("products"):document.getElementById(k);
 const els=new Map();
@@ -621,7 +680,7 @@ if(EDIT){
   document.body.classList.add("edit");
   let sel=null;
   const $=id=>document.getElementById(id);
-  const keep=()=>{try{localStorage.setItem("dafa-stickers-v4",JSON.stringify(L))}catch(e){}};
+  const keep=()=>{try{localStorage.setItem("dafa-stickers-v5",JSON.stringify(L))}catch(e){}};
   function select(o){sel=o;els.forEach(e=>e.classList.toggle("sel",o&&e.dataset.id===o.id));if(o){$("eW").value=o.w;$("eR").value=o.r}}
   function sectionAt(y){for(const id of ["top","shop","how","care","contact"]){const r=document.getElementById(id).getBoundingClientRect();if(y>=r.top&&y<=r.bottom)return id}return "shop"}
   document.addEventListener("pointerdown",e=>{

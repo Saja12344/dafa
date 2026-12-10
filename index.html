@@ -664,10 +664,10 @@ go(0);play();
 }
 // drawings (positions in % of their section; "photo" = the hero photo frame)
 {
-const DEFAULT=[{"id":"a","src":"star-cat","in":"how-title","x":-42,"y":-105,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"products","x":-6,"y":-24,"w":96,"r":28},{"id":"d","src":"wand","in":"care-title","x":-38,"y":-35,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
+const DEFAULT=[{"id":"a","src":"star-cat","in":"how-title","x":-42,"y":-105,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"products","x":-6,"y":-24,"w":96,"r":28},{"id":"d","src":"wand","in":"care-title","x":-38,"y":-80,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
 const EDIT=location.hash==="#edit";
 let L=JSON.parse(JSON.stringify(DEFAULT));
-if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v5")||"null");if(Array.isArray(v))L=v}catch(e){}}
+if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v6")||"null");if(Array.isArray(v))L=v}catch(e){}}
 const SEC=["top","shop","how","care","contact"];
 const host=k=>k==="photo"?document.querySelector(".photo"):k.endsWith("-title")?document.querySelector("#"+k.slice(0,-6)+" h2"):k==="products"?document.getElementById("products"):document.getElementById(k);
 const els=new Map();
@@ -685,7 +685,7 @@ if(EDIT){
   document.body.classList.add("edit");
   let sel=null;
   const $=id=>document.getElementById(id);
-  const keep=()=>{try{localStorage.setItem("dafa-stickers-v5",JSON.stringify(L))}catch(e){}};
+  const keep=()=>{try{localStorage.setItem("dafa-stickers-v6",JSON.stringify(L))}catch(e){}};
   function select(o){sel=o;els.forEach(e=>e.classList.toggle("sel",o&&e.dataset.id===o.id));if(o){$("eW").value=o.w;$("eR").value=o.r}}
   function sectionAt(y){for(const id of ["top","shop","how","care","contact"]){const r=document.getElementById(id).getBoundingClientRect();if(y>=r.top&&y<=r.bottom)return id}return "shop"}
   document.addEventListener("pointerdown",e=>{

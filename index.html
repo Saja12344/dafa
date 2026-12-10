@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دفء | بطانيات وأصواف</title>
 <meta name="claude:search" content="متجر دفء لبطانيات وأصواف الشتاء المصنوعة يدوياً. يختار الزائر المنتجات ويحدد المقاس وأكثر من لون والإضافات، أو يطلب قطعة مخصصة بمقاسه مع صورة مرجعية، ويضيفها للسلة، ثم يرسل الطلب كاملاً عبر واتساب. يعرض أيضاً طريقة الطلب وتعليمات الغسيل والتواصل، بتصميم كحلي وكريمي مع رسومات قطط ونجوم وكرة صوف.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="دفء">
+<meta property="og:title" content="دفء | بطانيات وأصواف">
+<meta property="og:description" content="بطانيات وأصواف مختارة لليالي الشتاء. اختر منتجك واطلب عبر واتساب.">
+<meta property="og:url" content="https://dafa-gamma.vercel.app/">
+<meta property="og:image" content="https://dafa-gamma.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ar_SA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dafa-gamma.vercel.app/assets/og.jpg">
 <meta name="description" content="دفء — بطانيات وأصواف مختارة لليالي الشتاء. اختر منتجك وتفضيلاتك واطلب عبر واتساب.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -142,7 +153,8 @@ textarea{min-height:76px;resize:vertical}
 .thumb img{width:96px;height:96px;object-fit:cover;border-radius:12px}
 .mini{width:64px;height:64px;object-fit:cover;border-radius:10px;margin-top:8px}
 .hint a{color:inherit;font-weight:700}
-@media(max-width:680px){body:not(.edit) .sk{display:none}}
+:root{--sks:1}
+@media(max-width:680px){:root{--sks:.6}#products>.sk{display:none}}
 .hint{background:#fff6e5;border-radius:14px;padding:12px 14px;font-size:14px;color:#6b5434;margin:4px 0 0}
 @media(max-width:680px){.custom{grid-template-columns:1fr}.custom .cend{min-width:0}}
 .empty{text-align:center;padding:30px 10px;color:var(--sand)}
@@ -151,7 +163,8 @@ textarea{min-height:76px;resize:vertical}
 .err{color:#b3261e;font-size:14px;min-height:1em}
 
 /* steps + care */
-#how h2{position:relative;display:table}
+#shop h2,#how h2,#care h2{position:relative;display:table}
+#products{position:relative}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:30px;counter-reset:s}
 .step{background:rgba(240,235,231,.06);border:1px solid rgba(240,235,231,.12);border-radius:20px;padding:20px}
 .step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--wool);color:var(--navy);font-family:"Baloo Bhaijaan 2";font-weight:800;font-size:20px;margin-bottom:10px}
@@ -587,18 +600,19 @@ renderCart();
 }
 // drawings (positions in % of their section; "photo" = the hero photo frame)
 {
-const DEFAULT=[{"id":"a","src":"star-cat","in":"how-title","x":-42,"y":-80,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"shop","x":3.1,"y":14,"w":96,"r":28},{"id":"d","src":"wand","in":"care","x":52.5,"y":11.6,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
+const DEFAULT=[{"id":"a","src":"star-cat","in":"how-title","x":-42,"y":-80,"w":120,"r":-15},{"id":"b","src":"stars","in":"photo","x":152.2,"y":85.2,"w":46,"r":0,"hide":true},{"id":"c","src":"cat-wizard","in":"products","x":-6,"y":-24,"w":96,"r":28},{"id":"d","src":"wand","in":"care-title","x":-38,"y":-35,"w":105,"r":0},{"id":"e","src":"yarn-cat","in":"how","x":5,"y":6,"w":110,"r":0,"hide":true},{"id":"f","src":"stars","in":"care","x":5,"y":11.7,"w":52,"r":-45,"hide":true}];
 const EDIT=location.hash==="#edit";
 let L=JSON.parse(JSON.stringify(DEFAULT));
-if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v3")||"null");if(Array.isArray(v))L=v}catch(e){}}
-const host=k=>k==="photo"?document.querySelector(".photo"):k==="how-title"?document.querySelector("#how h2"):document.getElementById(k);
+if(EDIT){try{const v=JSON.parse(localStorage.getItem("dafa-stickers-v4")||"null");if(Array.isArray(v))L=v}catch(e){}}
+const SEC=["top","shop","how","care","contact"];
+const host=k=>k==="photo"?document.querySelector(".photo"):k.endsWith("-title")?document.querySelector("#"+k.slice(0,-6)+" h2"):k==="products"?document.getElementById("products"):document.getElementById(k);
 const els=new Map();
 function place(o){
   let el=els.get(o.id);
   if(!el){el=document.createElement("img");el.className="st"+(o.in==="photo"?"":" sk");el.alt="";el.draggable=false;el.dataset.id=o.id;els.set(o.id,el)}
   const h=host(o.in);if(el.parentNode!==h)h.appendChild(el);
   el.src=`assets/${o.src}.png`;
-  Object.assign(el.style,{left:o.x+"%",top:o.y+"%",width:o.w+"px",transform:`rotate(${o.r}deg)`});
+  Object.assign(el.style,{left:o.x+"%",top:o.y+"%",width:`calc(${o.w}px * var(--sks,1))`,transform:`rotate(${o.r}deg)`});
   el.classList.toggle("off",!!o.hide);
 }
 function all(){for(const [id,el] of els)if(!L.find(o=>o.id===id)){el.remove();els.delete(id)}L.forEach(place)}
@@ -607,7 +621,7 @@ if(EDIT){
   document.body.classList.add("edit");
   let sel=null;
   const $=id=>document.getElementById(id);
-  const keep=()=>{try{localStorage.setItem("dafa-stickers-v3",JSON.stringify(L))}catch(e){}};
+  const keep=()=>{try{localStorage.setItem("dafa-stickers-v4",JSON.stringify(L))}catch(e){}};
   function select(o){sel=o;els.forEach(e=>e.classList.toggle("sel",o&&e.dataset.id===o.id));if(o){$("eW").value=o.w;$("eR").value=o.r}}
   function sectionAt(y){for(const id of ["top","shop","how","care","contact"]){const r=document.getElementById(id).getBoundingClientRect();if(y>=r.top&&y<=r.bottom)return id}return "shop"}
   document.addEventListener("pointerdown",e=>{
@@ -618,7 +632,7 @@ if(EDIT){
     const mv=ev=>{o.x=+(ox+(ev.clientX-sx)/hr.width*100).toFixed(1);o.y=+(oy+(ev.clientY-sy)/hr.height*100).toFixed(1);place(o)};
     const up=()=>{el.removeEventListener("pointermove",mv);el.removeEventListener("pointerup",up);
       // move to the section it was dropped in
-      if(o.in!=="photo"){const r=el.getBoundingClientRect();const to=sectionAt(r.top+r.height/2);if(to!==o.in){const nr=document.getElementById(to==="top"?"top":to).getBoundingClientRect();o.in=to;o.x=+((r.left-nr.left)/nr.width*100).toFixed(1);o.y=+((r.top-nr.top)/nr.height*100).toFixed(1);place(o)}}
+      if(SEC.includes(o.in)){const r=el.getBoundingClientRect();const to=sectionAt(r.top+r.height/2);if(to!==o.in){const nr=document.getElementById(to==="top"?"top":to).getBoundingClientRect();o.in=to;o.x=+((r.left-nr.left)/nr.width*100).toFixed(1);o.y=+((r.top-nr.top)/nr.height*100).toFixed(1);place(o)}}
       keep()};
     el.addEventListener("pointermove",mv);el.addEventListener("pointerup",up);
   });
